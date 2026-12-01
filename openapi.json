@@ -13649,6 +13649,10 @@
           "period_quota": {
             "additionalProperties": false,
             "properties": {
+              "display_message": {
+                "description": "Information about the workspace’s search result quota and how to increase it.",
+                "type": "string"
+              },
               "limit": {
                 "type": "number"
               },
@@ -13718,6 +13722,10 @@
           "period_quota": {
             "additionalProperties": false,
             "properties": {
+              "display_message": {
+                "description": "Information about the workspace’s search result quota and how to increase it.",
+                "type": "string"
+              },
               "limit": {
                 "type": "number"
               },
@@ -13806,6 +13814,10 @@
           "period_quota": {
             "additionalProperties": false,
             "properties": {
+              "display_message": {
+                "description": "Information about the workspace’s search result quota and how to increase it.",
+                "type": "string"
+              },
               "limit": {
                 "type": "number"
               },
@@ -15512,6 +15524,10 @@
                     "balance": {
                       "description": "Total remaining spendable data credits, including rollover credits.",
                       "type": "number"
+                    },
+                    "display_message": {
+                      "description": "Information about the workspace’s credit balance and how to increase it.",
+                      "type": "string"
                     },
                     "user": {
                       "additionalProperties": false,

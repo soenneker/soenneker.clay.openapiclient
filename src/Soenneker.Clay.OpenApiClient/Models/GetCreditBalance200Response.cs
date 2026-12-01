@@ -21,6 +21,8 @@ namespace Soenneker.Clay.OpenApiClient.Models
             else if (parseNode.GetChildNode("action_execution_balance") is { } nullNodeActionExecutionBalance && nullNodeActionExecutionBalance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActionExecutionBalance = null;
             if (parseNode.GetChildNode("balance") is null) { _explicitNullValueBalance = default!; _explicitNullProperties?.Remove("balance"); }
             else if (parseNode.GetChildNode("balance") is { } nullNodeBalance && nullNodeBalance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Balance = null;
+            if (parseNode.GetChildNode("display_message") is null) { _explicitNullValueDisplayMessage = default!; _explicitNullProperties?.Remove("display_message"); }
+            else if (parseNode.GetChildNode("display_message") is { } nullNodeDisplayMessage && nullNodeDisplayMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayMessage = null;
             if (parseNode.GetChildNode("user") is null) { _explicitNullValueUser = default!; _explicitNullProperties?.Remove("user"); }
             else if (parseNode.GetChildNode("user") is { } nullNodeUser && nullNodeUser.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) User = null;
         }
@@ -31,6 +33,16 @@ namespace Soenneker.Clay.OpenApiClient.Models
         /// <summary>Total remaining spendable data credits, including rollover credits.</summary>
         public double? Balance { get => _explicitNullValueBalance; set { _explicitNullValueBalance = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("balance"); else _explicitNullProperties?.Remove("balance"); } }
         private double? _explicitNullValueBalance = default!;
+        /// <summary>Information about the workspace’s credit balance and how to increase it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayMessage { get => _explicitNullValueDisplayMessage; set { _explicitNullValueDisplayMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_message"); else _explicitNullProperties?.Remove("display_message"); } }
+        private string? _explicitNullValueDisplayMessage = default!;
+#nullable restore
+#else
+        public string DisplayMessage { get => _explicitNullValueDisplayMessage; set { _explicitNullValueDisplayMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_message"); else _explicitNullProperties?.Remove("display_message"); } }
+        private string _explicitNullValueDisplayMessage = default!;
+#endif
         /// <summary>The API key owner, with their personal monthly credit limit.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,10 +69,11 @@ namespace Soenneker.Clay.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "action_execution_balance", n => { ActionExecutionBalance = n.GetDoubleValue(); } },
                 { "balance", n => { Balance = n.GetDoubleValue(); } },
+                { "display_message", n => { DisplayMessage = n.GetStringValue(); } },
                 { "user", n => { User = n.GetObjectValue<global::Soenneker.Clay.OpenApiClient.Models.GetCreditBalance200ResponseUser>(global::Soenneker.Clay.OpenApiClient.Models.GetCreditBalance200ResponseUser.CreateFromDiscriminatorValue); } },
             };
         }
@@ -73,6 +86,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("action_execution_balance", ActionExecutionBalance);
             writer.WriteDoubleValue("balance", Balance);
+            writer.WriteStringValue("display_message", DisplayMessage);
             writer.WriteObjectValue<global::Soenneker.Clay.OpenApiClient.Models.GetCreditBalance200ResponseUser>("user", User);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

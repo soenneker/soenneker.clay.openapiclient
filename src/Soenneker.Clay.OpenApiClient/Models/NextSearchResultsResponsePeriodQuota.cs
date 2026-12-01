@@ -17,6 +17,8 @@ namespace Soenneker.Clay.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("display_message") is null) { _explicitNullValueDisplayMessage = default!; _explicitNullProperties?.Remove("display_message"); }
+            else if (parseNode.GetChildNode("display_message") is { } nullNodeDisplayMessage && nullNodeDisplayMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayMessage = null;
             if (parseNode.GetChildNode("limit") is null) { _explicitNullValueLimit = default!; _explicitNullProperties?.Remove("limit"); }
             else if (parseNode.GetChildNode("limit") is { } nullNodeLimit && nullNodeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Limit = null;
             if (parseNode.GetChildNode("remaining") is null) { _explicitNullValueRemaining = default!; _explicitNullProperties?.Remove("remaining"); }
@@ -27,6 +29,16 @@ namespace Soenneker.Clay.OpenApiClient.Models
             else if (parseNode.GetChildNode("used") is { } nullNodeUsed && nullNodeUsed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Used = null;
         }
 
+        /// <summary>Information about the workspace’s search result quota and how to increase it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayMessage { get => _explicitNullValueDisplayMessage; set { _explicitNullValueDisplayMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_message"); else _explicitNullProperties?.Remove("display_message"); } }
+        private string? _explicitNullValueDisplayMessage = default!;
+#nullable restore
+#else
+        public string DisplayMessage { get => _explicitNullValueDisplayMessage; set { _explicitNullValueDisplayMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_message"); else _explicitNullProperties?.Remove("display_message"); } }
+        private string _explicitNullValueDisplayMessage = default!;
+#endif
         /// <summary>The limit property</summary>
         public double? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private double? _explicitNullValueLimit = default!;
@@ -62,8 +74,9 @@ namespace Soenneker.Clay.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "display_message", n => { DisplayMessage = n.GetStringValue(); } },
                 { "limit", n => { Limit = n.GetDoubleValue(); } },
                 { "remaining", n => { Remaining = n.GetDoubleValue(); } },
                 { "resets_at", n => { ResetsAt = n.GetStringValue(); } },
@@ -77,6 +90,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("display_message", DisplayMessage);
             writer.WriteDoubleValue("limit", Limit);
             writer.WriteDoubleValue("remaining", Remaining);
             writer.WriteStringValue("resets_at", ResetsAt);
