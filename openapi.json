@@ -4167,229 +4167,6 @@
         "title": "user (target)",
         "type": "object"
       },
-      "AuditEventAuthorizationImpersonationEndV1": {
-        "additionalProperties": false,
-        "description": "A Clay admin stopped impersonating a user.",
-        "properties": {
-          "actor": {
-            "$ref": "#/components/schemas/PublicAuditLogActor"
-          },
-          "auth": {
-            "$ref": "#/components/schemas/PublicAuditLogAuth"
-          },
-          "event_id": {
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "type": "string"
-          },
-          "event_type": {
-            "const": "authorization.impersonation.end",
-            "type": "string"
-          },
-          "event_version": {
-            "const": 1,
-            "type": "number"
-          },
-          "occurred_at": {
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
-            "type": "string"
-          },
-          "origin": {
-            "$ref": "#/components/schemas/PublicAuditLogOrigin"
-          },
-          "outcome": {
-            "$ref": "#/components/schemas/PublicAuditLogOutcome"
-          },
-          "request_context": {
-            "$ref": "#/components/schemas/PublicAuditLogRequestContext"
-          },
-          "resources": {
-            "items": {
-              "$ref": "#/components/schemas/AuditEventAuthorizationImpersonationEndV1User"
-            },
-            "type": "array"
-          },
-          "schema_version": {
-            "const": 1,
-            "description": "Common envelope version. Event-specific shape is selected by event_type and event_version.",
-            "type": "number"
-          }
-        },
-        "required": [
-          "schema_version",
-          "event_id",
-          "event_type",
-          "event_version",
-          "occurred_at",
-          "actor",
-          "auth",
-          "origin",
-          "request_context",
-          "outcome",
-          "resources"
-        ],
-        "title": "authorization.impersonation.end",
-        "type": "object"
-      },
-      "AuditEventAuthorizationImpersonationEndV1User": {
-        "additionalProperties": false,
-        "properties": {
-          "alternative_identifier": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "attributes": {
-            "type": "null"
-          },
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "relationship": {
-            "const": "target",
-            "type": "string"
-          },
-          "type": {
-            "const": "user",
-            "type": "string"
-          }
-        },
-        "required": ["relationship", "type", "attributes", "id", "name", "alternative_identifier"],
-        "title": "user (target)",
-        "type": "object"
-      },
-      "AuditEventAuthorizationImpersonationStartV1": {
-        "additionalProperties": false,
-        "description": "A Clay admin started impersonating a user.",
-        "properties": {
-          "actor": {
-            "$ref": "#/components/schemas/PublicAuditLogActor"
-          },
-          "auth": {
-            "$ref": "#/components/schemas/PublicAuditLogAuth"
-          },
-          "event_id": {
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-            "type": "string"
-          },
-          "event_type": {
-            "const": "authorization.impersonation.start",
-            "type": "string"
-          },
-          "event_version": {
-            "const": 1,
-            "type": "number"
-          },
-          "occurred_at": {
-            "format": "date-time",
-            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
-            "type": "string"
-          },
-          "origin": {
-            "$ref": "#/components/schemas/PublicAuditLogOrigin"
-          },
-          "outcome": {
-            "$ref": "#/components/schemas/PublicAuditLogOutcome"
-          },
-          "request_context": {
-            "$ref": "#/components/schemas/PublicAuditLogRequestContext"
-          },
-          "resources": {
-            "items": {
-              "$ref": "#/components/schemas/AuditEventAuthorizationImpersonationStartV1User"
-            },
-            "type": "array"
-          },
-          "schema_version": {
-            "const": 1,
-            "description": "Common envelope version. Event-specific shape is selected by event_type and event_version.",
-            "type": "number"
-          }
-        },
-        "required": [
-          "schema_version",
-          "event_id",
-          "event_type",
-          "event_version",
-          "occurred_at",
-          "actor",
-          "auth",
-          "origin",
-          "request_context",
-          "outcome",
-          "resources"
-        ],
-        "title": "authorization.impersonation.start",
-        "type": "object"
-      },
-      "AuditEventAuthorizationImpersonationStartV1User": {
-        "additionalProperties": false,
-        "properties": {
-          "alternative_identifier": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "attributes": {
-            "additionalProperties": false,
-            "properties": {
-              "impersonation_scopes": {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            },
-            "type": "object"
-          },
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "relationship": {
-            "const": "target",
-            "type": "string"
-          },
-          "type": {
-            "const": "user",
-            "type": "string"
-          }
-        },
-        "required": ["relationship", "type", "attributes", "id", "name", "alternative_identifier"],
-        "title": "user (target)",
-        "type": "object"
-      },
       "AuditEventAuthorizationResourceAccessChangeV1": {
         "additionalProperties": false,
         "description": "The role a user or user group holds on a resource changed to a different role.",
@@ -6190,12 +5967,6 @@
             "$ref": "#/components/schemas/AuditEventAuthenticationSessionRevokeV1"
           },
           {
-            "$ref": "#/components/schemas/AuditEventAuthorizationImpersonationEndV1"
-          },
-          {
-            "$ref": "#/components/schemas/AuditEventAuthorizationImpersonationStartV1"
-          },
-          {
             "$ref": "#/components/schemas/AuditEventAuthorizationResourceAccessChangeV1"
           },
           {
@@ -6266,6 +6037,9 @@
           },
           {
             "$ref": "#/components/schemas/AuditEventSecurityScimConfigurationChangeV1"
+          },
+          {
+            "$ref": "#/components/schemas/AuditEventSequencerDataExportV1"
           },
           {
             "$ref": "#/components/schemas/AuditEventTableDataApiReadV1"
@@ -9847,6 +9621,206 @@
         "title": "scim_configuration (target)",
         "type": "object"
       },
+      "AuditEventSequencerDataExportV1": {
+        "additionalProperties": false,
+        "description": "A sequence’s events were exported to CSV.",
+        "properties": {
+          "actor": {
+            "$ref": "#/components/schemas/PublicAuditLogActor"
+          },
+          "auth": {
+            "$ref": "#/components/schemas/PublicAuditLogAuth"
+          },
+          "event_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "event_type": {
+            "const": "sequencer.data.export",
+            "type": "string"
+          },
+          "event_version": {
+            "const": 1,
+            "type": "number"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/PublicAuditLogOrigin"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/PublicAuditLogOutcome"
+          },
+          "request_context": {
+            "$ref": "#/components/schemas/PublicAuditLogRequestContext"
+          },
+          "resources": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/AuditEventSequencerDataExportV1Sequence"
+                },
+                {
+                  "$ref": "#/components/schemas/AuditEventSequencerDataExportV1Export"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "schema_version": {
+            "const": 1,
+            "description": "Common envelope version. Event-specific shape is selected by event_type and event_version.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "schema_version",
+          "event_id",
+          "event_type",
+          "event_version",
+          "occurred_at",
+          "actor",
+          "auth",
+          "origin",
+          "request_context",
+          "outcome",
+          "resources"
+        ],
+        "title": "sequencer.data.export",
+        "type": "object"
+      },
+      "AuditEventSequencerDataExportV1Export": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attributes": {
+            "additionalProperties": false,
+            "properties": {
+              "end_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "event_types": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 20,
+                "type": "array"
+              },
+              "format": {
+                "type": "string"
+              },
+              "includes_content": {
+                "type": "boolean"
+              },
+              "row_count": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "start_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "timezone": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "relationship": {
+            "const": "target",
+            "type": "string"
+          },
+          "type": {
+            "const": "export_job",
+            "type": "string"
+          }
+        },
+        "required": ["relationship", "type", "attributes", "id", "name", "alternative_identifier"],
+        "title": "export_job (target)",
+        "type": "object"
+      },
+      "AuditEventSequencerDataExportV1Sequence": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attributes": {
+            "type": "null"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "relationship": {
+            "const": "source",
+            "type": "string"
+          },
+          "type": {
+            "const": "sequence",
+            "type": "string"
+          }
+        },
+        "required": ["relationship", "type", "attributes", "id", "name", "alternative_identifier"],
+        "title": "sequence (source)",
+        "type": "object"
+      },
       "AuditEventTableDataApiReadV1": {
         "additionalProperties": false,
         "description": "Table data was read through the public API.",
@@ -13091,6 +13065,7 @@
         "additionalProperties": false,
         "properties": {
           "actor_ids": {
+            "description": "Public actor ids. `clay_support` matches every action Clay support performed, directly or while accessing the customer's data as one of its users.",
             "items": {
               "maxLength": 200,
               "minLength": 1,
@@ -14227,7 +14202,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Null when unavailable, and always null when Clay support accessed the customer's data through one of its users."
           },
           "id": {
             "anyOf": [
@@ -14237,7 +14213,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Null when the actor is unauthenticated or when Clay support accessed the customer's data through one of its users (`impersonated_by` is then set)."
           },
           "impersonated_by": {
             "anyOf": [
@@ -14248,7 +14225,7 @@
                 "type": "null"
               }
             ],
-            "description": "Present when the action was performed by Clay support on the customer's behalf."
+            "description": "Present when Clay support accessed the customer's data through one of its users. The actor's own identity fields are then null. Direct Clay support access appears as the `clay_support` actor with this field null."
           },
           "name": {
             "anyOf": [
@@ -14258,7 +14235,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "Null when unavailable, and always null when Clay support accessed the customer's data through one of its users."
           },
           "type": {
             "type": "string"
