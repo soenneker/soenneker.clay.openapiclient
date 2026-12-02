@@ -25,7 +25,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
             else if (parseNode.GetChildNode("occurred_at") is { } nullNodeOccurredAt && nullNodeOccurredAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OccurredAt = null;
         }
 
-        /// <summary>The actor_ids property</summary>
+        /// <summary>Public actor ids. `clay_support` matches every action Clay support performed, directly or while accessing the customer&apos;s data as one of its users.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ActorIds { get => _explicitNullValueActorIds; set { _explicitNullValueActorIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actor_ids"); else _explicitNullProperties?.Remove("actor_ids"); } }

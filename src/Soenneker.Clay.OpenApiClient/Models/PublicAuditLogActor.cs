@@ -29,7 +29,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
 
-        /// <summary>The alternative_identifier property</summary>
+        /// <summary>Null when unavailable, and always null when Clay support accessed the customer&apos;s data through one of its users.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AlternativeIdentifier { get => _explicitNullValueAlternativeIdentifier; set { _explicitNullValueAlternativeIdentifier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alternative_identifier"); else _explicitNullProperties?.Remove("alternative_identifier"); } }
@@ -39,7 +39,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         public string AlternativeIdentifier { get => _explicitNullValueAlternativeIdentifier; set { _explicitNullValueAlternativeIdentifier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alternative_identifier"); else _explicitNullProperties?.Remove("alternative_identifier"); } }
         private string _explicitNullValueAlternativeIdentifier = default!;
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>Null when the actor is unauthenticated or when Clay support accessed the customer&apos;s data through one of its users (`impersonated_by` is then set).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
@@ -49,7 +49,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>Present when the action was performed by Clay support on the customer&apos;s behalf.</summary>
+        /// <summary>Present when Clay support accessed the customer&apos;s data through one of its users. The actor&apos;s own identity fields are then null. Direct Clay support access appears as the `clay_support` actor with this field null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Clay.OpenApiClient.Models.PublicAuditLogActorImpersonatedBy? ImpersonatedBy { get => _explicitNullValueImpersonatedBy; set { _explicitNullValueImpersonatedBy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("impersonated_by"); else _explicitNullProperties?.Remove("impersonated_by"); } }
@@ -59,7 +59,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         public global::Soenneker.Clay.OpenApiClient.Models.PublicAuditLogActorImpersonatedBy ImpersonatedBy { get => _explicitNullValueImpersonatedBy; set { _explicitNullValueImpersonatedBy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("impersonated_by"); else _explicitNullProperties?.Remove("impersonated_by"); } }
         private global::Soenneker.Clay.OpenApiClient.Models.PublicAuditLogActorImpersonatedBy _explicitNullValueImpersonatedBy = default!;
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>Null when unavailable, and always null when Clay support accessed the customer&apos;s data through one of its users.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

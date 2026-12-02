@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Clay.OpenApiClient.Models
 {
     /// <summary>
-    /// Present when the action was performed by Clay support on the customer&apos;s behalf.
+    /// Present when Clay support accessed the customer&apos;s data through one of its users. The actor&apos;s own identity fields are then null. Direct Clay support access appears as the `clay_support` actor with this field null.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PublicAuditLogActorImpersonatedBy : IParsable
