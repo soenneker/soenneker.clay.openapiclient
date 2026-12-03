@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Clay.OpenApiClient.Routines.Item.InputOptions;
 using Soenneker.Clay.OpenApiClient.Routines.Item.Run;
 using Soenneker.Clay.OpenApiClient.Routines.Item.RunBatch;
 using System.Collections.Generic;
@@ -16,6 +17,11 @@ namespace Soenneker.Clay.OpenApiClient.Routines.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithRoutineItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The inputOptions property</summary>
+        public global::Soenneker.Clay.OpenApiClient.Routines.Item.InputOptions.InputOptionsRequestBuilder InputOptions
+        {
+            get => new global::Soenneker.Clay.OpenApiClient.Routines.Item.InputOptions.InputOptionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The run property</summary>
         public global::Soenneker.Clay.OpenApiClient.Routines.Item.Run.RunRequestBuilder Run
         {
