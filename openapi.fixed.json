@@ -220,7 +220,7 @@
           "auditLogs"
         ],
         "summary": "Query workspace audit logs",
-        "description": "Available to workspace admins in workspaces with audit logs enabled; other API keys receive \u0060403\u0060. Returns audit events within the available access window ordered by \u0060(occurred_at, event_id)\u0060. \u0060cursor\u0060 is an opaque position valid only with the same order. Send the intended filter with every request, including continuations; changing it returns matching events after the cursor position. Omit \u0060cursor\u0060 from the response when there is no next page. A query that exceeds the request deadline returns \u0060504\u0060; retry with a narrower filter or time range. The [audit event catalog](/compliance/audit-logs) documents the \u0060resources\u0060 each event type carries.",
+        "description": "Requires an API key with the Public API scope created by a workspace admin, in a workspace with audit logs enabled; other API keys receive \u0060403\u0060. Audit logs are not available through the Clay CLI or MCP server. Returns audit events within the available access window ordered by \u0060(occurred_at, event_id)\u0060. \u0060cursor\u0060 is an opaque position valid only with the same order. Send the intended filter with every request, including continuations; changing it returns matching events after the cursor position. Omit \u0060cursor\u0060 from the response when there is no next page. A query that exceeds the request deadline returns \u0060504\u0060; retry with a narrower filter or time range. The [audit event catalog](/compliance/audit-logs) documents the \u0060resources\u0060 each event type carries.",
         "operationId": "QueryAuditLogs",
         "requestBody": {
           "description": "Body",
@@ -6032,7 +6032,7 @@
     "securitySchemes": {
       "ClayApiKey": {
         "type": "apiKey",
-        "description": "Personal API key tied to your Clay user. Create one under Settings \u2192 Account in the Clay app.",
+        "description": "Clay API key with the Public API scope, tied to your Clay user and workspace. Create one under API and CLI \u2192 API keys in the Clay app, or with \u0060clay api-keys create\u0060.",
         "name": "clay-api-key",
         "in": "header"
       }

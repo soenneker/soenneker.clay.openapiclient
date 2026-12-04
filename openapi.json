@@ -15148,7 +15148,7 @@
     },
     "securitySchemes": {
       "ClayApiKey": {
-        "description": "Personal API key tied to your Clay user. Create one under Settings → Account in the Clay app.",
+        "description": "Clay API key with the Public API scope, tied to your Clay user and workspace. Create one under API and CLI → API keys in the Clay app, or with `clay api-keys create`.",
         "in": "header",
         "name": "clay-api-key",
         "type": "apiKey"
@@ -15403,7 +15403,7 @@
     },
     "/audit-logs/query": {
       "post": {
-        "description": "Available to workspace admins in workspaces with audit logs enabled; other API keys receive `403`. Returns audit events within the available access window ordered by `(occurred_at, event_id)`. `cursor` is an opaque position valid only with the same order. Send the intended filter with every request, including continuations; changing it returns matching events after the cursor position. Omit `cursor` from the response when there is no next page. A query that exceeds the request deadline returns `504`; retry with a narrower filter or time range. The [audit event catalog](/compliance/audit-logs) documents the `resources` each event type carries.",
+        "description": "Requires an API key with the Public API scope created by a workspace admin, in a workspace with audit logs enabled; other API keys receive `403`. Audit logs are not available through the Clay CLI or MCP server. Returns audit events within the available access window ordered by `(occurred_at, event_id)`. `cursor` is an opaque position valid only with the same order. Send the intended filter with every request, including continuations; changing it returns matching events after the cursor position. Omit `cursor` from the response when there is no next page. A query that exceeds the request deadline returns `504`; retry with a narrower filter or time range. The [audit event catalog](/compliance/audit-logs) documents the `resources` each event type carries.",
         "operationId": "queryAuditLogs",
         "parameters": [],
         "requestBody": {
