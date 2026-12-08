@@ -16467,6 +16467,157 @@
         "tags": ["routines"]
       }
     },
+    "/routines/{routine_id}/run-sync": {
+      "post": {
+        "description": "Runs an installed managed routine that supports run-sync. The routine defines its input and output fields. If the run is still going, the response is 202 with the run ID and null fields. To retrieve the result, send the same inputs and idempotency_key to this endpoint again.",
+        "operationId": "runRoutineSync",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "routine_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "idempotency_key": {
+                    "description": "Use a unique key for each new run. To resume a pending run, retry with the same key and inputs.",
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "inputs": {
+                    "additionalProperties": {},
+                    "description": "Input fields declared by the managed routine.",
+                    "type": "object"
+                  }
+                },
+                "required": ["inputs", "idempotency_key"],
+                "type": "object"
+              }
+            }
+          },
+          "description": "Body"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": {},
+                      "description": "Public output fields declared by the managed routine.",
+                      "type": "object"
+                    },
+                    "routine_run_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "const": "complete",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["routine_run_id", "status", "data"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "200"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": {
+                        "type": "null"
+                      },
+                      "description": "Every field is null. Retry with the same inputs and idempotency_key to get the result once the run finishes.",
+                      "type": "object"
+                    },
+                    "routine_run_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "const": "in_progress",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["routine_run_id", "status", "data"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "202"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "400"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "401"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "403"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "404"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "429"
+          }
+        },
+        "summary": "Execute a routine against one input and wait for the result (alpha)",
+        "tags": ["routines"]
+      }
+    },
     "/search/filters-mode": {
       "post": {
         "deprecated": true,

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Clay.OpenApiClient.Routines.Item.InputOptions;
 using Soenneker.Clay.OpenApiClient.Routines.Item.Run;
 using Soenneker.Clay.OpenApiClient.Routines.Item.RunBatch;
+using Soenneker.Clay.OpenApiClient.Routines.Item.RunSync;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -31,6 +32,11 @@ namespace Soenneker.Clay.OpenApiClient.Routines.Item
         public global::Soenneker.Clay.OpenApiClient.Routines.Item.RunBatch.RunBatchRequestBuilder RunBatch
         {
             get => new global::Soenneker.Clay.OpenApiClient.Routines.Item.RunBatch.RunBatchRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The runSync property</summary>
+        public global::Soenneker.Clay.OpenApiClient.Routines.Item.RunSync.RunSyncRequestBuilder RunSync
+        {
+            get => new global::Soenneker.Clay.OpenApiClient.Routines.Item.RunSync.RunSyncRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Clay.OpenApiClient.Routines.Item.WithRoutineItemRequestBuilder"/> and sets the default values.

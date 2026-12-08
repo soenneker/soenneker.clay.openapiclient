@@ -1110,6 +1110,116 @@
         }
       }
     },
+    "/routines/{routineId}/run-sync": {
+      "post": {
+        "tags": [
+          "routines"
+        ],
+        "summary": "Execute a routine against one input and wait for the result (alpha)",
+        "description": "Runs an installed managed routine that supports run-sync. The routine defines its input and output fields. If the run is still going, the response is 202 with the run ID and null fields. To retrieve the result, send the same inputs and idempotency_key to this endpoint again.",
+        "operationId": "RunRoutineSync",
+        "parameters": [
+          {
+            "name": "routineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRoutineSyncRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunRoutineSyncSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/RunRoutineSync200Response"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "202",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunRoutineSyncSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/RunRoutineSync202Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "429",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/search/filters-mode": {
       "post": {
         "tags": [
@@ -4071,6 +4181,25 @@
         },
         "additionalProperties": false
       },
+      "RunRoutineSyncRequest": {
+        "required": [
+          "inputs",
+          "idempotency_key"
+        ],
+        "type": "object",
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "Use a unique key for each new run. To resume a pending run, retry with the same key and inputs."
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/RunRoutineSyncRequestInputs"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateQueryModeRequest": {
         "required": [
           "query"
@@ -4340,6 +4469,23 @@
           }
         },
         "additionalProperties": false
+      },
+      "RunRoutineSyncRequestInputs": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Input fields declared by the managed routine."
+      },
+      "RunRoutineSync200ResponseData": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Public output fields declared by the managed routine."
+      },
+      "RunRoutineSync202ResponseData": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "null"
+        },
+        "description": "Every field is null. Retry with the same inputs and idempotency_key to get the result once the run finishes."
       },
       "ListAvailableRoutines200ResponseDataItemInputOptions": {
         "type": "object",
@@ -5326,6 +5472,40 @@
           ]
         }
       },
+      "RunRoutineSync200ResponseStatus": {
+        "enum": [
+          "complete"
+        ],
+        "type": "string",
+        "x-client-original-const": "complete",
+        "x-ms-enum": {
+          "name": "RunRoutineSync200ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "complete",
+              "name": "Complete"
+            }
+          ]
+        }
+      },
+      "RunRoutineSync202ResponseStatus": {
+        "enum": [
+          "in_progress"
+        ],
+        "type": "string",
+        "x-client-original-const": "in_progress",
+        "x-ms-enum": {
+          "name": "RunRoutineSync202ResponseStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            }
+          ]
+        }
+      },
       "CreateQueryMode200ResponseSourceType": {
         "enum": [
           "people",
@@ -5503,6 +5683,34 @@
           "mapping": {
             "complete": "#/components/schemas/GetRunResultsSuccessResponseRunResultsComplete",
             "in_progress": "#/components/schemas/GetRunResultsSuccessResponseRunResultsInProgress"
+          }
+        }
+      },
+      "RunRoutineSyncSuccessResponse": {
+        "x-client-original-tagged-union": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/RunRoutineSync200Response"
+            },
+            {
+              "$ref": "#/components/schemas/RunRoutineSync202Response"
+            }
+          ]
+        },
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "discriminator": {
+          "propertyName": "status",
+          "mapping": {
+            "complete": "#/components/schemas/RunRoutineSyncSuccessResponseRunRoutineSync200Response",
+            "in_progress": "#/components/schemas/RunRoutineSyncSuccessResponseRunRoutineSync202Response"
           }
         }
       },
@@ -6022,6 +6230,60 @@
               },
               "total": {
                 "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "RunRoutineSyncSuccessResponseRunRoutineSync200Response": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RunRoutineSyncSuccessResponse"
+          },
+          {
+            "required": [
+              "routine_run_id",
+              "status",
+              "data"
+            ],
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/RunRoutineSync200ResponseData"
+              },
+              "routine_run_id": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/components/schemas/RunRoutineSync200ResponseStatus"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "RunRoutineSyncSuccessResponseRunRoutineSync202Response": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RunRoutineSyncSuccessResponse"
+          },
+          {
+            "required": [
+              "routine_run_id",
+              "status",
+              "data"
+            ],
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/RunRoutineSync202ResponseData"
+              },
+              "routine_run_id": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/components/schemas/RunRoutineSync202ResponseStatus"
               }
             },
             "additionalProperties": false
@@ -20369,6 +20631,46 @@
         },
         "name": {
           "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RunRoutineSync200Response": {
+      "required": [
+        "routine_run_id",
+        "status",
+        "data"
+      ],
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/RunRoutineSync200ResponseData"
+        },
+        "routine_run_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/RunRoutineSync200ResponseStatus"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RunRoutineSync202Response": {
+      "required": [
+        "routine_run_id",
+        "status",
+        "data"
+      ],
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/components/schemas/RunRoutineSync202ResponseData"
+        },
+        "routine_run_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/components/schemas/RunRoutineSync202ResponseStatus"
         }
       },
       "additionalProperties": false
