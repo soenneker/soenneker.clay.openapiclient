@@ -24,7 +24,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
             else if (parseNode.GetChildNode("routine_run_id") is { } nullNodeRoutineRunId && nullNodeRoutineRunId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RoutineRunId = null;
         }
 
-        /// <summary>Every field is null. Retry with the same inputs and idempotency_key to get the result once the run finishes.</summary>
+        /// <summary>Empty while the run is in progress. Retry with the same inputs and idempotency_key to get the result.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Clay.OpenApiClient.Models.RunRoutineSync202ResponseData? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }

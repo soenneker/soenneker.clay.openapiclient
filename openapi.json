@@ -15713,7 +15713,7 @@
     },
     "/routines": {
       "get": {
-        "description": "Lists routines accessible to the authenticated caller on the users surface, with input schemas.",
+        "description": "Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.",
         "operationId": "listAvailableRoutines",
         "parameters": [
           {
@@ -15738,6 +15738,15 @@
             "name": "type",
             "schema": {
               "enum": ["function", "workflow"],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Use sync to list installed workflows that support run-sync.",
+            "in": "query",
+            "name": "mode",
+            "schema": {
+              "enum": ["sync"],
               "type": "string"
             }
           }
@@ -15786,10 +15795,11 @@
                           },
                           "input_schema": {
                             "additionalProperties": {},
+                            "description": "Inputs for the standard run endpoint, or the run-sync endpoint when mode=sync.",
                             "type": "object"
                           },
                           "is_runnable": {
-                            "description": "False when a workflow lacks a manual trigger.",
+                            "description": "Whether the routine can run through the standard run endpoint.",
                             "type": "boolean"
                           },
                           "name": {
@@ -15798,6 +15808,10 @@
                           "source": {
                             "enum": ["managed", "custom"],
                             "type": "string"
+                          },
+                          "supports_run_sync": {
+                            "description": "Whether the caller can use the run-sync endpoint for this workflow. Returned only when mode=sync.",
+                            "type": "boolean"
                           },
                           "type": {
                             "enum": ["function", "workflow"],
@@ -16469,7 +16483,7 @@
     },
     "/routines/{routine_id}/run-sync": {
       "post": {
-        "description": "Runs an installed managed routine that supports run-sync. The routine defines its input and output fields. If the run is still going, the response is 202 with the run ID and null fields. To retrieve the result, send the same inputs and idempotency_key to this endpoint again.",
+        "description": "Runs an installed managed routine that supports run-sync. Use the installed copy’s `workflow:<workflow_id>` routine ID. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.",
         "operationId": "runRoutineSync",
         "parameters": [
           {
@@ -16517,7 +16531,7 @@
                   "properties": {
                     "data": {
                       "additionalProperties": {},
-                      "description": "Public output fields declared by the managed routine.",
+                      "description": "Published function outputs, or terminal step outputs for a workflow without function bindings.",
                       "type": "object"
                     },
                     "routine_run_id": {
@@ -16542,10 +16556,9 @@
                   "additionalProperties": false,
                   "properties": {
                     "data": {
-                      "additionalProperties": {
-                        "type": "null"
-                      },
-                      "description": "Every field is null. Retry with the same inputs and idempotency_key to get the result once the run finishes.",
+                      "additionalProperties": false,
+                      "description": "Empty while the run is in progress. Retry with the same inputs and idempotency_key to get the result.",
+                      "properties": {},
                       "type": "object"
                     },
                     "routine_run_id": {

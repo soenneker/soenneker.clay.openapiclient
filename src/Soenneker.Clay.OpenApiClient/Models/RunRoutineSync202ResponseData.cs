@@ -8,10 +8,10 @@ using System;
 namespace Soenneker.Clay.OpenApiClient.Models
 {
     /// <summary>
-    /// Every field is null. Retry with the same inputs and idempotency_key to get the result once the run finishes.
+    /// Empty while the run is in progress. Retry with the same inputs and idempotency_key to get the result.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class RunRoutineSync202ResponseData : IAdditionalDataHolder, IParsable
+    public partial class RunRoutineSync202ResponseData : IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -20,15 +20,6 @@ namespace Soenneker.Clay.OpenApiClient.Models
         {
         }
 
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Clay.OpenApiClient.Models.RunRoutineSync202ResponseData"/> and sets the default values.
-        /// </summary>
-        public RunRoutineSync202ResponseData()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -55,9 +46,8 @@ namespace Soenneker.Clay.OpenApiClient.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
-            if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            
         }
     }
 }

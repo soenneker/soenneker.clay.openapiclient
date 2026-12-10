@@ -47,7 +47,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RoutinesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,limit*,type*}", pathParameters)
+        public RoutinesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,limit*,mode*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,11 +55,11 @@ namespace Soenneker.Clay.OpenApiClient.Routines
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RoutinesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,limit*,type*}", rawUrl)
+        public RoutinesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,limit*,mode*,type*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists routines accessible to the authenticated caller on the users surface, with input schemas.
+        /// Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -90,7 +90,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             return await RequestAdapter.SendAsync<global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200Response>(requestInfo, global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists routines accessible to the authenticated caller on the users surface, with input schemas.
+        /// Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -118,7 +118,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             return new global::Soenneker.Clay.OpenApiClient.Routines.RoutinesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists routines accessible to the authenticated caller on the users surface, with input schemas.
+        /// Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RoutinesRequestBuilderGetQueryParameters 
@@ -140,6 +140,9 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             [QueryParameter("limit")]
             public int? Limit { get; set; }
             #pragma warning restore CS1591
+            /// <summary>Use sync to list installed workflows that support run-sync.</summary>
+            [QueryParameter("mode")]
+            public global::Soenneker.Clay.OpenApiClient.Models.SyncMode? Mode { get; set; }
             #pragma warning disable CS1591
             [QueryParameter("type")]
             public global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutinesTypeParameter? Type { get; set; }

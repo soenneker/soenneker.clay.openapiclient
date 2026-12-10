@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Clay.OpenApiClient.Models
 {
     /// <summary>
-    /// Public output fields declared by the managed routine.
+    /// Published function outputs, or terminal step outputs for a workflow without function bindings.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RunRoutineSync200ResponseData : IAdditionalDataHolder, IParsable

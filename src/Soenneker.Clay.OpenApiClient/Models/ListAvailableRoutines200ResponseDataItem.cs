@@ -31,6 +31,8 @@ namespace Soenneker.Clay.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
+            if (parseNode.GetChildNode("supports_run_sync") is null) { _explicitNullValueSupportsRunSync = default!; _explicitNullProperties?.Remove("supports_run_sync"); }
+            else if (parseNode.GetChildNode("supports_run_sync") is { } nullNodeSupportsRunSync && nullNodeSupportsRunSync.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportsRunSync = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
         }
@@ -65,7 +67,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         public global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemInputOptions InputOptions { get => _explicitNullValueInputOptions; set { _explicitNullValueInputOptions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_options"); else _explicitNullProperties?.Remove("input_options"); } }
         private global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemInputOptions _explicitNullValueInputOptions = default!;
 #endif
-        /// <summary>The input_schema property</summary>
+        /// <summary>Inputs for the standard run endpoint, or the run-sync endpoint when mode=sync.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemInputSchema? InputSchema { get => _explicitNullValueInputSchema; set { _explicitNullValueInputSchema = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_schema"); else _explicitNullProperties?.Remove("input_schema"); } }
@@ -75,7 +77,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         public global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemInputSchema InputSchema { get => _explicitNullValueInputSchema; set { _explicitNullValueInputSchema = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("input_schema"); else _explicitNullProperties?.Remove("input_schema"); } }
         private global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemInputSchema _explicitNullValueInputSchema = default!;
 #endif
-        /// <summary>False when a workflow lacks a manual trigger.</summary>
+        /// <summary>Whether the routine can run through the standard run endpoint.</summary>
         public bool? IsRunnable { get => _explicitNullValueIsRunnable; set { _explicitNullValueIsRunnable = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_runnable"); else _explicitNullProperties?.Remove("is_runnable"); } }
         private bool? _explicitNullValueIsRunnable = default!;
         /// <summary>The name property</summary>
@@ -91,6 +93,9 @@ namespace Soenneker.Clay.OpenApiClient.Models
         /// <summary>The source property</summary>
         public global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemSource? _explicitNullValueSource = default!;
+        /// <summary>Whether the caller can use the run-sync endpoint for this workflow. Returned only when mode=sync.</summary>
+        public bool? SupportsRunSync { get => _explicitNullValueSupportsRunSync; set { _explicitNullValueSupportsRunSync = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supports_run_sync"); else _explicitNullProperties?.Remove("supports_run_sync"); } }
+        private bool? _explicitNullValueSupportsRunSync = default!;
         /// <summary>The type property</summary>
         public global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemType? _explicitNullValueType = default!;
@@ -110,7 +115,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -119,6 +124,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
                 { "is_runnable", n => { IsRunnable = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "source", n => { Source = n.GetEnumValue<global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemSource>(); } },
+                { "supports_run_sync", n => { SupportsRunSync = n.GetBoolValue(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemType>(); } },
             };
         }
@@ -136,6 +142,7 @@ namespace Soenneker.Clay.OpenApiClient.Models
             writer.WriteBoolValue("is_runnable", IsRunnable);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemSource>("source", Source);
+            writer.WriteBoolValue("supports_run_sync", SupportsRunSync);
             writer.WriteEnumValue<global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200ResponseDataItemType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

@@ -34,7 +34,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines.Item.RunSync
         {
         }
         /// <summary>
-        /// Runs an installed managed routine that supports run-sync. The routine defines its input and output fields. If the run is still going, the response is 202 with the run ID and null fields. To retrieve the result, send the same inputs and idempotency_key to this endpoint again.
+        /// Runs an installed managed routine that supports run-sync. Use the installed copy’s `workflow:&lt;workflow_id&gt;` routine ID. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Clay.OpenApiClient.Models.RunRoutineSyncSuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines.Item.RunSync
             return await RequestAdapter.SendAsync<global::Soenneker.Clay.OpenApiClient.Models.RunRoutineSyncSuccessResponse>(requestInfo, global::Soenneker.Clay.OpenApiClient.Models.RunRoutineSyncSuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Runs an installed managed routine that supports run-sync. The routine defines its input and output fields. If the run is still going, the response is 202 with the run ID and null fields. To retrieve the result, send the same inputs and idempotency_key to this endpoint again.
+        /// Runs an installed managed routine that supports run-sync. Use the installed copy’s `workflow:&lt;workflow_id&gt;` routine ID. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
