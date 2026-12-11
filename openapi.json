@@ -16627,7 +16627,7 @@
             "description": "429"
           }
         },
-        "summary": "Execute a routine against one input and wait for the result (alpha)",
+        "summary": "Run Live Enrichment (alpha)",
         "tags": ["routines"]
       }
     },
