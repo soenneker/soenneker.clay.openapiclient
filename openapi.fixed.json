@@ -4398,6 +4398,9 @@
               "null",
               "string"
             ]
+          },
+          "role": {
+            "$ref": "#/components/schemas/GetPublicApiMe200ResponseUserRole"
           }
         },
         "additionalProperties": false
@@ -5537,6 +5540,46 @@
             }
           ]
         }
+      },
+      "GetPublicApiMe200ResponseUserRole": {
+        "description": "The user\u2019s accepted role in this workspace, or null without an accepted membership.",
+        "anyOf": [
+          {
+            "enum": [
+              "workspace-admin",
+              "workspace-member",
+              "workspace-viewer",
+              "workspace-sales-rep"
+            ],
+            "type": "string",
+            "description": "The user\u2019s accepted role in this workspace, or null without an accepted membership.",
+            "x-ms-enum": {
+              "name": "GetPublicApiMe200ResponseUserRole",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "workspace-admin",
+                  "name": "WorkspaceAdmin"
+                },
+                {
+                  "value": "workspace-member",
+                  "name": "WorkspaceMember"
+                },
+                {
+                  "value": "workspace-viewer",
+                  "name": "WorkspaceViewer"
+                },
+                {
+                  "value": "workspace-sales-rep",
+                  "name": "WorkspaceSalesRep"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "ListAvailableRoutines200ResponseDataItemSource": {
         "enum": [

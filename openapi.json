@@ -15643,6 +15643,23 @@
                               "type": "null"
                             }
                           ]
+                        },
+                        "role": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "workspace-admin",
+                                "workspace-member",
+                                "workspace-viewer",
+                                "workspace-sales-rep"
+                              ],
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "The user’s accepted role in this workspace, or null without an accepted membership."
                         }
                       },
                       "required": ["id", "name"],
