@@ -741,6 +741,7 @@
           {
             "name": "routineId",
             "in": "path",
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "required": true,
             "schema": {
               "maxLength": 64,
@@ -825,6 +826,7 @@
           {
             "name": "routineId",
             "in": "path",
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "required": true,
             "schema": {
               "maxLength": 64,
@@ -945,6 +947,7 @@
           {
             "name": "routineId",
             "in": "path",
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "required": true,
             "schema": {
               "maxLength": 64,
@@ -1050,6 +1053,7 @@
           {
             "name": "routineId",
             "in": "path",
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "required": true,
             "schema": {
               "maxLength": 64,
@@ -1165,6 +1169,7 @@
           {
             "name": "routineId",
             "in": "path",
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "required": true,
             "schema": {
               "maxLength": 64,
@@ -1243,12 +1248,13 @@
           "routines"
         ],
         "summary": "Run Live Enrichment (alpha)",
-        "description": "Runs an installed managed routine that supports run-sync. Use the installed copy\u2019s \u0060workflow:\u003Cworkflow_id\u003E\u0060 routine ID. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.",
+        "description": "Runs an installed managed routine that supports run-sync. Use its shared \u0060function:\u003Cname\u003E\u0060 routine ID or the installed copy\u2019s \u0060workflow:\u003Cworkflow_id\u003E\u0060 routine ID. Shared IDs resolve only to an active installation in the authenticated workspace. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.",
         "operationId": "RunRoutineSync",
         "parameters": [
           {
             "name": "routineId",
             "in": "path",
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "required": true,
             "schema": {
               "maxLength": 64,
@@ -4326,6 +4332,10 @@
           "output_schema": {
             "$ref": "#/components/schemas/GetRoutine200ResponseOutputSchema"
           },
+          "shared_id": {
+            "type": "string",
+            "description": "A stable ID for a managed function or workflow that stays the same across workspaces."
+          },
           "source": {
             "$ref": "#/components/schemas/GetRoutine200ResponseSource"
           },
@@ -4626,6 +4636,10 @@
           },
           "output_schema": {
             "$ref": "#/components/schemas/ListAvailableRoutines200ResponseDataItemOutputSchema"
+          },
+          "shared_id": {
+            "type": "string",
+            "description": "A stable ID for a managed function or workflow that stays the same across workspaces."
           },
           "source": {
             "$ref": "#/components/schemas/ListAvailableRoutines200ResponseDataItemSource"

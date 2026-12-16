@@ -31,7 +31,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             get => new global::Soenneker.Clay.OpenApiClient.Routines.RunBatch.RunBatchRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.Clay.OpenApiClient.routines.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.</param>
         /// <returns>A <see cref="global::Soenneker.Clay.OpenApiClient.Routines.Item.WithRoutineItemRequestBuilder"/></returns>
         public global::Soenneker.Clay.OpenApiClient.Routines.Item.WithRoutineItemRequestBuilder this[string position]
         {

@@ -15846,6 +15846,10 @@
                             "description": "Declared function outputs, included on detail reads or when expanded. Workflow schemas describe the published callable contract, when available.",
                             "type": "object"
                           },
+                          "shared_id": {
+                            "description": "A stable ID for a managed function or workflow that stays the same across workspaces.",
+                            "type": "string"
+                          },
                           "source": {
                             "enum": ["managed", "custom"],
                             "type": "string"
@@ -16104,6 +16108,7 @@
         "operationId": "getRoutine",
         "parameters": [
           {
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "in": "path",
             "name": "routine_id",
             "required": true,
@@ -16165,6 +16170,10 @@
                       "additionalProperties": {},
                       "description": "Declared function outputs, included on detail reads or when expanded. Workflow schemas describe the published callable contract, when available.",
                       "type": "object"
+                    },
+                    "shared_id": {
+                      "description": "A stable ID for a managed function or workflow that stays the same across workspaces.",
+                      "type": "string"
                     },
                     "source": {
                       "enum": ["managed", "custom"],
@@ -16247,6 +16256,7 @@
         "operationId": "listRoutineInputOptions",
         "parameters": [
           {
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "in": "path",
             "name": "routine_id",
             "required": true,
@@ -16395,6 +16405,7 @@
         "operationId": "runRoutine",
         "parameters": [
           {
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "in": "path",
             "name": "routine_id",
             "required": true,
@@ -16487,6 +16498,7 @@
         "operationId": "startRoutineRunBatch",
         "parameters": [
           {
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "in": "path",
             "name": "routine_id",
             "required": true,
@@ -16589,6 +16601,7 @@
         "operationId": "runRoutineBatchUploadUrl",
         "parameters": [
           {
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "in": "path",
             "name": "routine_id",
             "required": true,
@@ -16667,10 +16680,11 @@
     },
     "/routines/{routine_id}/run-sync": {
       "post": {
-        "description": "Runs an installed managed routine that supports run-sync. Use the installed copy’s `workflow:<workflow_id>` routine ID. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.",
+        "description": "Runs an installed managed routine that supports run-sync. Use its shared `function:<name>` routine ID or the installed copy’s `workflow:<workflow_id>` routine ID. Shared IDs resolve only to an active installation in the authenticated workspace. The published manual trigger defines the inputs. A completed run returns published function outputs when available, or terminal step outputs. If the run is still going at the deadline, the API returns 202 with the run ID and an empty data object. Retry with the same inputs and idempotency_key to get the result.",
         "operationId": "runRoutineSync",
         "parameters": [
           {
+            "description": "Workspace-specific routine ID or an explicitly assigned shared managed-routine ID, resolved within the authenticated workspace.",
             "in": "path",
             "name": "routine_id",
             "required": true,
