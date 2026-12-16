@@ -15479,8 +15479,7 @@
           }
         },
         "summary": "Query workspace audit logs",
-        "tags": ["auditLogs"],
-        "x-hidden": true
+        "tags": ["auditLogs"]
       }
     },
     "/credits/balance": {
@@ -15730,7 +15729,7 @@
     },
     "/routines": {
       "get": {
-        "description": "Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.",
+        "description": "Lists routines accessible to the authenticated caller. Schemas are omitted unless requested with expand; use GET /routines/{routine_id} to retrieve both schemas. Use mode=sync to list only installed workflows that support run-sync.",
         "operationId": "listAvailableRoutines",
         "parameters": [
           {
@@ -15748,6 +15747,26 @@
               "maximum": 100,
               "minimum": 1,
               "type": "integer"
+            }
+          },
+          {
+            "description": "Include input_schema and/or output_schema. Repeat expand to request both. Schemas are omitted by default.",
+            "in": "query",
+            "name": "expand",
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": ["input_schema", "output_schema"],
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "enum": ["input_schema", "output_schema"],
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              ]
             }
           },
           {
@@ -15812,7 +15831,7 @@
                           },
                           "input_schema": {
                             "additionalProperties": {},
-                            "description": "Inputs for the standard run endpoint, or the run-sync endpoint when mode=sync.",
+                            "description": "Inputs for the standard run endpoint, or run-sync when mode=sync. Included on detail reads or when expanded.",
                             "type": "object"
                           },
                           "is_runnable": {
@@ -15821,6 +15840,11 @@
                           },
                           "name": {
                             "type": "string"
+                          },
+                          "output_schema": {
+                            "additionalProperties": {},
+                            "description": "Declared function outputs, included on detail reads or when expanded. Workflow schemas describe the published callable contract, when available.",
+                            "type": "object"
                           },
                           "source": {
                             "enum": ["managed", "custom"],
@@ -16071,6 +16095,149 @@
           }
         },
         "summary": "Fetch progress and results for a routine run",
+        "tags": ["routines"]
+      }
+    },
+    "/routines/{routine_id}": {
+      "get": {
+        "description": "Returns a routine accessible to the authenticated caller on the users surface, including its input schema and available output schema for the standard run endpoint.",
+        "operationId": "getRoutine",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "routine_id",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "description": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "input_options": {
+                      "additionalProperties": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "type": {
+                            "const": "dynamic",
+                            "type": "string"
+                          }
+                        },
+                        "required": ["type"],
+                        "type": "object"
+                      },
+                      "description": "Inputs with configured dynamic choices. Fetch choices from the input-options endpoint using the exact input name.",
+                      "type": "object"
+                    },
+                    "input_schema": {
+                      "additionalProperties": {},
+                      "description": "Inputs for the standard run endpoint, or run-sync when mode=sync. Included on detail reads or when expanded.",
+                      "type": "object"
+                    },
+                    "is_runnable": {
+                      "description": "Whether the routine can run through the standard run endpoint.",
+                      "type": "boolean"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "output_schema": {
+                      "additionalProperties": {},
+                      "description": "Declared function outputs, included on detail reads or when expanded. Workflow schemas describe the published callable contract, when available.",
+                      "type": "object"
+                    },
+                    "source": {
+                      "enum": ["managed", "custom"],
+                      "type": "string"
+                    },
+                    "supports_run_sync": {
+                      "description": "Whether the caller can use the run-sync endpoint for this workflow. Returned only when mode=sync.",
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "enum": ["function", "workflow"],
+                      "type": "string"
+                    }
+                  },
+                  "required": ["id", "type", "name", "description", "source", "is_runnable"],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "200"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "400"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "401"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "403"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "404"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "429"
+          }
+        },
+        "summary": "Retrieve a routine (beta)",
         "tags": ["routines"]
       }
     },

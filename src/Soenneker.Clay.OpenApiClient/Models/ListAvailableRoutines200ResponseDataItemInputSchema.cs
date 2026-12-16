@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Clay.OpenApiClient.Models
 {
     /// <summary>
-    /// Inputs for the standard run endpoint, or the run-sync endpoint when mode=sync.
+    /// Inputs for the standard run endpoint, or run-sync when mode=sync. Included on detail reads or when expanded.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListAvailableRoutines200ResponseDataItemInputSchema : IAdditionalDataHolder, IParsable

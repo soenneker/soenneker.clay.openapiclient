@@ -47,7 +47,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RoutinesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,limit*,mode*,type*}", pathParameters)
+        public RoutinesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,expand*,limit*,mode*,type*}", pathParameters)
         {
         }
         /// <summary>
@@ -55,11 +55,11 @@ namespace Soenneker.Clay.OpenApiClient.Routines
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RoutinesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,limit*,mode*,type*}", rawUrl)
+        public RoutinesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/routines{?cursor*,expand*,limit*,mode*,type*}", rawUrl)
         {
         }
         /// <summary>
-        /// Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.
+        /// Lists routines accessible to the authenticated caller. Schemas are omitted unless requested with expand; use GET /routines/{routine_id} to retrieve both schemas. Use mode=sync to list only installed workflows that support run-sync.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -90,7 +90,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             return await RequestAdapter.SendAsync<global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200Response>(requestInfo, global::Soenneker.Clay.OpenApiClient.Models.ListAvailableRoutines200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.
+        /// Lists routines accessible to the authenticated caller. Schemas are omitted unless requested with expand; use GET /routines/{routine_id} to retrieve both schemas. Use mode=sync to list only installed workflows that support run-sync.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -118,7 +118,7 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             return new global::Soenneker.Clay.OpenApiClient.Routines.RoutinesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.
+        /// Lists routines accessible to the authenticated caller. Schemas are omitted unless requested with expand; use GET /routines/{routine_id} to retrieve both schemas. Use mode=sync to list only installed workflows that support run-sync.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RoutinesRequestBuilderGetQueryParameters 
@@ -135,6 +135,16 @@ namespace Soenneker.Clay.OpenApiClient.Routines
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
             #pragma warning restore CS1591
+#endif
+            /// <summary>Include input_schema and/or output_schema. Repeat expand to request both. Schemas are omitted by default.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("expand")]
+            public string? Expand { get; set; }
+#nullable restore
+#else
+            [QueryParameter("expand")]
+            public string Expand { get; set; }
 #endif
             #pragma warning disable CS1591
             [QueryParameter("limit")]

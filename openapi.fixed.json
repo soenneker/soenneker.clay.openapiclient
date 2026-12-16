@@ -293,8 +293,7 @@
               }
             }
           }
-        },
-        "x-hidden": true
+        }
       }
     },
     "/credits/balance": {
@@ -407,7 +406,7 @@
           "routines"
         ],
         "summary": "List available functions and workflows (beta)",
-        "description": "Lists routines accessible to the authenticated caller, with their input schemas. Use mode=sync to list only installed workflows that support run-sync.",
+        "description": "Lists routines accessible to the authenticated caller. Schemas are omitted unless requested with expand; use GET /routines/{routine_id} to retrieve both schemas. Use mode=sync to list only installed workflows that support run-sync.",
         "operationId": "ListAvailableRoutines",
         "parameters": [
           {
@@ -425,6 +424,42 @@
               "minimum": 1,
               "type": "integer",
               "default": 20
+            }
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "description": "Include input_schema and/or output_schema. Repeat expand to request both. Schemas are omitted by default.",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ListAvailableRoutinesExpandParameterAnyOf1"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "input_schema",
+                      "output_schema"
+                    ],
+                    "type": "string",
+                    "x-ms-enum": {
+                      "name": "ExpandItem",
+                      "modelAsString": false,
+                      "values": [
+                        {
+                          "value": "input_schema",
+                          "name": "InputSchema"
+                        },
+                        {
+                          "value": "output_schema",
+                          "name": "OutputSchema"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
             }
           },
           {
@@ -663,6 +698,90 @@
           },
           "401": {
             "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "429",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/routines/{routineId}": {
+      "get": {
+        "tags": [
+          "routines"
+        ],
+        "summary": "Retrieve a routine (beta)",
+        "description": "Returns a routine accessible to the authenticated caller on the users surface, including its input schema and available output schema for the standard run endpoint.",
+        "operationId": "GetRoutine",
+        "parameters": [
+          {
+            "name": "routineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetRoutine200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
             "content": {
               "application/json": {
                 "schema": {
@@ -4171,6 +4290,55 @@
         },
         "additionalProperties": false
       },
+      "GetRoutine200Response": {
+        "required": [
+          "id",
+          "type",
+          "name",
+          "description",
+          "source",
+          "is_runnable"
+        ],
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "input_options": {
+            "$ref": "#/components/schemas/GetRoutine200ResponseInputOptions"
+          },
+          "input_schema": {
+            "$ref": "#/components/schemas/GetRoutine200ResponseInputSchema"
+          },
+          "is_runnable": {
+            "type": "boolean",
+            "description": "Whether the routine can run through the standard run endpoint."
+          },
+          "name": {
+            "type": "string"
+          },
+          "output_schema": {
+            "$ref": "#/components/schemas/GetRoutine200ResponseOutputSchema"
+          },
+          "source": {
+            "$ref": "#/components/schemas/GetRoutine200ResponseSource"
+          },
+          "supports_run_sync": {
+            "type": "boolean",
+            "description": "Whether the caller can use the run-sync endpoint for this workflow. Returned only when mode=sync."
+          },
+          "type": {
+            "$ref": "#/components/schemas/GetRoutine200ResponseType"
+          }
+        },
+        "additionalProperties": false
+      },
       "ListRoutineInputOptions200Response": {
         "required": [
           "data"
@@ -4456,6 +4624,9 @@
           "name": {
             "type": "string"
           },
+          "output_schema": {
+            "$ref": "#/components/schemas/ListAvailableRoutines200ResponseDataItemOutputSchema"
+          },
           "source": {
             "$ref": "#/components/schemas/ListAvailableRoutines200ResponseDataItemSource"
           },
@@ -4468,6 +4639,23 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetRoutine200ResponseInputOptions": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/GetRoutine200ResponseInputOptionsAdditionalProperties"
+        },
+        "description": "Inputs with configured dynamic choices. Fetch choices from the input-options endpoint using the exact input name."
+      },
+      "GetRoutine200ResponseInputSchema": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Inputs for the standard run endpoint, or run-sync when mode=sync. Included on detail reads or when expanded."
+      },
+      "GetRoutine200ResponseOutputSchema": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Declared function outputs, included on detail reads or when expanded. Workflow schemas describe the published callable contract, when available."
       },
       "ListRoutineInputOptions200ResponseDataItem": {
         "required": [
@@ -4510,7 +4698,24 @@
       "ListAvailableRoutines200ResponseDataItemInputSchema": {
         "type": "object",
         "additionalProperties": {},
-        "description": "Inputs for the standard run endpoint, or the run-sync endpoint when mode=sync."
+        "description": "Inputs for the standard run endpoint, or run-sync when mode=sync. Included on detail reads or when expanded."
+      },
+      "ListAvailableRoutines200ResponseDataItemOutputSchema": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Declared function outputs, included on detail reads or when expanded. Workflow schemas describe the published callable contract, when available."
+      },
+      "GetRoutine200ResponseInputOptionsAdditionalProperties": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/DynamicType"
+          }
+        },
+        "additionalProperties": false
       },
       "ListAvailableRoutines200ResponseDataItemInputOptionsAdditionalProperties": {
         "required": [
@@ -4519,7 +4724,7 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/DynamicType"
+            "$ref": "#/components/schemas/ListAvailableRoutines200ResponseDataItemInputOptionsAdditionalPropertiesType"
           }
         },
         "additionalProperties": false
@@ -5486,6 +5691,48 @@
           ]
         }
       },
+      "GetRoutine200ResponseSource": {
+        "enum": [
+          "managed",
+          "custom"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetRoutine200ResponseSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "managed",
+              "name": "Managed"
+            },
+            {
+              "value": "custom",
+              "name": "Custom"
+            }
+          ]
+        }
+      },
+      "GetRoutine200ResponseType": {
+        "enum": [
+          "function",
+          "workflow"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetRoutine200ResponseType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "function",
+              "name": "Function"
+            },
+            {
+              "value": "workflow",
+              "name": "Workflow"
+            }
+          ]
+        }
+      },
       "RunRoutineSync200ResponseStatus": {
         "enum": [
           "complete"
@@ -5636,6 +5883,44 @@
             {
               "value": "dynamic",
               "name": "Dynamic"
+            }
+          ]
+        }
+      },
+      "ListAvailableRoutines200ResponseDataItemInputOptionsAdditionalPropertiesType": {
+        "enum": [
+          "dynamic"
+        ],
+        "type": "string",
+        "x-client-original-const": "dynamic",
+        "x-ms-enum": {
+          "name": "ListAvailableRoutines200ResponseDataItemInputOptionsAdditionalPropertiesType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "dynamic",
+              "name": "Dynamic"
+            }
+          ]
+        }
+      },
+      "ListAvailableRoutinesExpandParameterAnyOf1": {
+        "enum": [
+          "input_schema",
+          "output_schema"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListAvailableRoutinesExpandParameterAnyOf1",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "input_schema",
+              "name": "InputSchema"
+            },
+            {
+              "value": "output_schema",
+              "name": "OutputSchema"
             }
           ]
         }
@@ -26390,6 +26675,27 @@
           {
             "value": "unknown",
             "name": "Unknown"
+          }
+        ]
+      }
+    },
+    "ListAvailableRoutinesExpandParameterAnyOf2Item": {
+      "enum": [
+        "input_schema",
+        "output_schema"
+      ],
+      "type": "string",
+      "x-ms-enum": {
+        "name": "ListAvailableRoutinesExpandParameterAnyOf2Item",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "input_schema",
+            "name": "InputSchema"
+          },
+          {
+            "value": "output_schema",
+            "name": "OutputSchema"
           }
         ]
       }
