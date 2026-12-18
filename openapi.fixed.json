@@ -10634,6 +10634,7 @@
           "table.export_destination.change": "#/components/schemas/AuditEventCatalogAuditEventTableExportDestinationChangeV1",
           "table.export_destination.remove": "#/components/schemas/AuditEventCatalogAuditEventTableExportDestinationRemoveV1",
           "table.source.configured": "#/components/schemas/AuditEventCatalogAuditEventTableSourceConfiguredV1",
+          "workflow.alert_slack_destination.change": "#/components/schemas/AuditEventCatalogAuditEventWorkflowAlertSlackDestinationChangeV1",
           "workflow.export_destination.add": "#/components/schemas/AuditEventCatalogAuditEventWorkflowExportDestinationAddV1",
           "workflow.export_destination.change": "#/components/schemas/AuditEventCatalogAuditEventWorkflowExportDestinationChangeV1",
           "workflow.export_destination.remove": "#/components/schemas/AuditEventCatalogAuditEventWorkflowExportDestinationRemoveV1",
@@ -10791,6 +10792,9 @@
             "$ref": "#/components/schemas/AuditEventTableSourceConfiguredV1"
           },
           {
+            "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1"
+          },
+          {
             "$ref": "#/components/schemas/AuditEventWorkflowExportDestinationAddV1"
           },
           {
@@ -10856,6 +10860,7 @@
             "table.export_destination.change": "#/components/schemas/AuditEventTableExportDestinationChangeV1",
             "table.export_destination.remove": "#/components/schemas/AuditEventTableExportDestinationRemoveV1",
             "table.source.configured": "#/components/schemas/AuditEventTableSourceConfiguredV1",
+            "workflow.alert_slack_destination.change": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1",
             "workflow.export_destination.add": "#/components/schemas/AuditEventWorkflowExportDestinationAddV1",
             "workflow.export_destination.change": "#/components/schemas/AuditEventWorkflowExportDestinationChangeV1",
             "workflow.export_destination.remove": "#/components/schemas/AuditEventWorkflowExportDestinationRemoveV1",
@@ -14633,6 +14638,114 @@
       },
       "additionalProperties": false
     },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1": {
+      "title": "workflow.alert_slack_destination.change",
+      "required": [
+        "schema_version",
+        "event_id",
+        "event_type",
+        "event_version",
+        "occurred_at",
+        "actor",
+        "auth",
+        "origin",
+        "request_context",
+        "outcome",
+        "resources"
+      ],
+      "type": "object",
+      "properties": {
+        "actor": {
+          "$ref": "#/components/schemas/PublicAuditLogActor"
+        },
+        "auth": {
+          "$ref": "#/components/schemas/PublicAuditLogAuth"
+        },
+        "event_id": {
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string",
+          "format": "uuid"
+        },
+        "event_type": {
+          "$ref": "#/components/schemas/WorkflowAlertSlackDestinationChangeEventType"
+        },
+        "event_version": {
+          "type": "number",
+          "default": 1,
+          "x-client-original-const": 1
+        },
+        "occurred_at": {
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d\u002B)?)?(?:Z|([\u002B-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+          "type": "string",
+          "format": "date-time"
+        },
+        "origin": {
+          "$ref": "#/components/schemas/PublicAuditLogOrigin"
+        },
+        "outcome": {
+          "$ref": "#/components/schemas/PublicAuditLogOutcome"
+        },
+        "request_context": {
+          "$ref": "#/components/schemas/PublicAuditLogRequestContext"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1Workflow"
+          }
+        },
+        "schema_version": {
+          "type": "number",
+          "description": "Common envelope version. Event-specific shape is selected by event_type and event_version.",
+          "default": 1,
+          "x-client-original-const": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "The Slack channel for workflow alerts changed through the Clay CLI or Clay MCP."
+    },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1Workflow": {
+      "title": "workflow (target)",
+      "required": [
+        "relationship",
+        "type",
+        "attributes",
+        "id",
+        "name",
+        "alternative_identifier"
+      ],
+      "type": "object",
+      "properties": {
+        "alternative_identifier": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "attributes": {
+          "type": "null"
+        },
+        "change": {
+          "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowChange"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "relationship": {
+          "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowRelationship"
+        },
+        "type": {
+          "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowType"
+        }
+      },
+      "additionalProperties": false
+    },
     "AuditEventWorkflowExportDestinationAddV1": {
       "title": "workflow.export_destination.add",
       "required": [
@@ -18217,6 +18330,18 @@
       },
       "additionalProperties": false
     },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowChange": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowChangeAfter"
+        },
+        "before": {
+          "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowChangeBefore"
+        }
+      },
+      "additionalProperties": false
+    },
     "AuditEventWorkflowExportDestinationAddV1NodeChange": {
       "type": "object",
       "properties": {
@@ -19526,6 +19651,36 @@
         },
         "function": {
           "$ref": "#/components/schemas/AuditEventTableExportDestinationRemoveV1ColumnChangeBeforeFunction"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowChangeAfter": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "slack_channel_id": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowChangeBefore": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "slack_channel_id": {
+          "type": [
+            "null",
+            "string"
+          ]
         }
       },
       "additionalProperties": false
@@ -25665,6 +25820,57 @@
         ]
       }
     },
+    "WorkflowAlertSlackDestinationChangeEventType": {
+      "enum": [
+        "workflow.alert_slack_destination.change"
+      ],
+      "type": "string",
+      "x-client-original-const": "workflow.alert_slack_destination.change",
+      "x-ms-enum": {
+        "name": "WorkflowAlertSlackDestinationChangeEventType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "workflow.alert_slack_destination.change",
+            "name": "WorkflowAlertSlackDestinationChange"
+          }
+        ]
+      }
+    },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowRelationship": {
+      "enum": [
+        "target"
+      ],
+      "type": "string",
+      "x-client-original-const": "target",
+      "x-ms-enum": {
+        "name": "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowRelationship",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "target",
+            "name": "Target"
+          }
+        ]
+      }
+    },
+    "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowType": {
+      "enum": [
+        "workflow"
+      ],
+      "type": "string",
+      "x-client-original-const": "workflow",
+      "x-ms-enum": {
+        "name": "AuditEventWorkflowAlertSlackDestinationChangeV1WorkflowType",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "workflow",
+            "name": "Workflow"
+          }
+        ]
+      }
+    },
     "WorkflowExportDestinationAddEventType": {
       "enum": [
         "workflow.export_destination.add"
@@ -30288,6 +30494,79 @@
           },
           "additionalProperties": false,
           "description": "An external source was configured for a table."
+        }
+      ]
+    },
+    "AuditEventCatalogAuditEventWorkflowAlertSlackDestinationChangeV1": {
+      "allOf": [
+        {
+          "$ref": "#/components/schemas/AuditEventCatalog"
+        },
+        {
+          "title": "workflow.alert_slack_destination.change",
+          "required": [
+            "schema_version",
+            "event_id",
+            "event_type",
+            "event_version",
+            "occurred_at",
+            "actor",
+            "auth",
+            "origin",
+            "request_context",
+            "outcome",
+            "resources"
+          ],
+          "type": "object",
+          "properties": {
+            "actor": {
+              "$ref": "#/components/schemas/PublicAuditLogActor"
+            },
+            "auth": {
+              "$ref": "#/components/schemas/PublicAuditLogAuth"
+            },
+            "event_id": {
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string",
+              "format": "uuid"
+            },
+            "event_type": {
+              "$ref": "#/components/schemas/WorkflowAlertSlackDestinationChangeEventType"
+            },
+            "event_version": {
+              "type": "number",
+              "default": 1,
+              "x-client-original-const": 1
+            },
+            "occurred_at": {
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d\u002B)?)?(?:Z|([\u002B-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+              "type": "string",
+              "format": "date-time"
+            },
+            "origin": {
+              "$ref": "#/components/schemas/PublicAuditLogOrigin"
+            },
+            "outcome": {
+              "$ref": "#/components/schemas/PublicAuditLogOutcome"
+            },
+            "request_context": {
+              "$ref": "#/components/schemas/PublicAuditLogRequestContext"
+            },
+            "resources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1Workflow"
+              }
+            },
+            "schema_version": {
+              "type": "number",
+              "description": "Common envelope version. Event-specific shape is selected by event_type and event_version.",
+              "default": 1,
+              "x-client-original-const": 1
+            }
+          },
+          "additionalProperties": false,
+          "description": "The Slack channel for workflow alerts changed through the Clay CLI or Clay MCP."
         }
       ]
     },

@@ -6060,6 +6060,9 @@
             "$ref": "#/components/schemas/AuditEventTableSourceConfiguredV1"
           },
           {
+            "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1"
+          },
+          {
             "$ref": "#/components/schemas/AuditEventWorkflowExportDestinationAddV1"
           },
           {
@@ -11538,6 +11541,165 @@
         },
         "required": ["relationship", "type", "attributes", "id", "name", "alternative_identifier"],
         "title": "table (target)",
+        "type": "object"
+      },
+      "AuditEventWorkflowAlertSlackDestinationChangeV1": {
+        "additionalProperties": false,
+        "description": "The Slack channel for workflow alerts changed through the Clay CLI or Clay MCP.",
+        "properties": {
+          "actor": {
+            "$ref": "#/components/schemas/PublicAuditLogActor"
+          },
+          "auth": {
+            "$ref": "#/components/schemas/PublicAuditLogAuth"
+          },
+          "event_id": {
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "event_type": {
+            "const": "workflow.alert_slack_destination.change",
+            "type": "string"
+          },
+          "event_version": {
+            "const": 1,
+            "type": "number"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/PublicAuditLogOrigin"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/PublicAuditLogOutcome"
+          },
+          "request_context": {
+            "$ref": "#/components/schemas/PublicAuditLogRequestContext"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEventWorkflowAlertSlackDestinationChangeV1Workflow"
+            },
+            "type": "array"
+          },
+          "schema_version": {
+            "const": 1,
+            "description": "Common envelope version. Event-specific shape is selected by event_type and event_version.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "schema_version",
+          "event_id",
+          "event_type",
+          "event_version",
+          "occurred_at",
+          "actor",
+          "auth",
+          "origin",
+          "request_context",
+          "outcome",
+          "resources"
+        ],
+        "title": "workflow.alert_slack_destination.change",
+        "type": "object"
+      },
+      "AuditEventWorkflowAlertSlackDestinationChangeV1Workflow": {
+        "additionalProperties": false,
+        "properties": {
+          "alternative_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attributes": {
+            "type": "null"
+          },
+          "change": {
+            "additionalProperties": false,
+            "properties": {
+              "after": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "slack_channel_id": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "before": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "slack_channel_id": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "relationship": {
+            "const": "target",
+            "type": "string"
+          },
+          "type": {
+            "const": "workflow",
+            "type": "string"
+          }
+        },
+        "required": ["relationship", "type", "attributes", "id", "name", "alternative_identifier"],
+        "title": "workflow (target)",
         "type": "object"
       },
       "AuditEventWorkflowExportDestinationAddV1": {
