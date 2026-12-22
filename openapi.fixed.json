@@ -1638,7 +1638,7 @@
           "search"
         ],
         "summary": "Create a search from a Clay search query",
-        "description": "Starts a new Clay search from a Clay advanced search query. The source type is detected from the query and returned in the response. Count-mode and jobs queries are not supported.",
+        "description": "Starts a new Clay search from a Clay advanced search query. The source type is detected from the query and returned in the response. Use a people or companies select query. To estimate the total before pulling results, use POST /search/query-mode/count.",
         "operationId": "CreateQueryMode",
         "requestBody": {
           "description": "Body",
@@ -1703,6 +1703,88 @@
           },
           "404": {
             "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "429",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search/query-mode/count": {
+      "post": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Estimate the total matches for a Clay search query",
+        "description": "Returns the estimated total matches for a people or companies select query without creating a search, returning rows, or consuming result quota. An overall LIMIT does not cap the total.",
+        "operationId": "CountQueryMode",
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CountQueryModeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountQueryMode200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
             "content": {
               "application/json": {
                 "schema": {
@@ -4415,6 +4497,42 @@
         },
         "additionalProperties": false
       },
+      "CountQueryModeRequest": {
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "properties": {
+          "query": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CountQueryMode200Response": {
+        "required": [
+          "total_count",
+          "approximate",
+          "source_type"
+        ],
+        "type": "object",
+        "properties": {
+          "approximate": {
+            "type": "boolean"
+          },
+          "source_type": {
+            "$ref": "#/components/schemas/CountQueryMode200ResponseSourceType"
+          },
+          "total_count": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
       "QueryModeReference200Response": {
         "required": [
           "reference"
@@ -5789,6 +5907,27 @@
         "type": "string",
         "x-ms-enum": {
           "name": "CreateQueryMode200ResponseSourceType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "people",
+              "name": "People"
+            },
+            {
+              "value": "companies",
+              "name": "Companies"
+            }
+          ]
+        }
+      },
+      "CountQueryMode200ResponseSourceType": {
+        "enum": [
+          "people",
+          "companies"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "CountQueryMode200ResponseSourceType",
           "modelAsString": false,
           "values": [
             {

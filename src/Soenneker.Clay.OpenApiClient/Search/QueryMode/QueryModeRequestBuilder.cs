@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Clay.OpenApiClient.Models;
+using Soenneker.Clay.OpenApiClient.Search.QueryMode.Count;
 using Soenneker.Clay.OpenApiClient.Search.QueryMode.Item;
 using Soenneker.Clay.OpenApiClient.Search.QueryMode.Reference;
 using System.Collections.Generic;
@@ -19,6 +20,11 @@ namespace Soenneker.Clay.OpenApiClient.Search.QueryMode
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class QueryModeRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The count property</summary>
+        public global::Soenneker.Clay.OpenApiClient.Search.QueryMode.Count.CountRequestBuilder Count
+        {
+            get => new global::Soenneker.Clay.OpenApiClient.Search.QueryMode.Count.CountRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The reference property</summary>
         public global::Soenneker.Clay.OpenApiClient.Search.QueryMode.Reference.ReferenceRequestBuilder Reference
         {
@@ -53,7 +59,7 @@ namespace Soenneker.Clay.OpenApiClient.Search.QueryMode
         {
         }
         /// <summary>
-        /// Starts a new Clay search from a Clay advanced search query. The source type is detected from the query and returned in the response. Count-mode and jobs queries are not supported.
+        /// Starts a new Clay search from a Clay advanced search query. The source type is detected from the query and returned in the response. Use a people or companies select query. To estimate the total before pulling results, use POST /search/query-mode/count.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Clay.OpenApiClient.Models.CreateQueryMode200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -90,7 +96,7 @@ namespace Soenneker.Clay.OpenApiClient.Search.QueryMode
             return await RequestAdapter.SendAsync<global::Soenneker.Clay.OpenApiClient.Models.CreateQueryMode200Response>(requestInfo, global::Soenneker.Clay.OpenApiClient.Models.CreateQueryMode200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Starts a new Clay search from a Clay advanced search query. The source type is detected from the query and returned in the response. Count-mode and jobs queries are not supported.
+        /// Starts a new Clay search from a Clay advanced search query. The source type is detected from the query and returned in the response. Use a people or companies select query. To estimate the total before pulling results, use POST /search/query-mode/count.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
